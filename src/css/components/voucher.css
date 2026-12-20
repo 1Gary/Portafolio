@@ -1,0 +1,284 @@
+/* ==========================================================================
+   Comprobante Electrónico Interactivo (Pieza central del Hero)
+   Permite alternar entre el comprobante fiscal y la respuesta JSON de la API.
+   ========================================================================== */
+
+.voucher-stage {
+    width: min(100%, 410px);
+    justify-self: end;
+    display: grid;
+    gap: 1rem;
+}
+
+.voucher-switcher {
+    display: inline-grid;
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0.28rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-line);
+    box-shadow: var(--shadow-sm);
+    justify-self: center;
+}
+
+.voucher-tab {
+    padding: 0.42rem 1rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    transition: background-color var(--ease), color var(--ease);
+}
+
+.voucher-tab:hover {
+    color: var(--ink-primary);
+}
+
+.voucher-tab.is-active {
+    background-color: var(--ink-primary);
+    color: var(--bg-canvas);
+}
+
+[data-theme="dark"] .voucher-tab.is-active {
+    background-color: var(--accent);
+    color: var(--accent-ink);
+}
+
+/* Impresora y papel térmico */
+.printer {
+    position: relative;
+    padding-top: 10px;
+}
+
+.printer-slot {
+    position: absolute;
+    top: 0;
+    left: -12px;
+    right: -12px;
+    height: 20px;
+    border-radius: var(--radius-pill);
+    background-color: var(--voucher-slot);
+    z-index: 2;
+}
+
+.printer-slot::after {
+    content: '';
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    top: 8px;
+    height: 4px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.voucher-frame {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    padding: 0 10px 34px;
+    margin: 0 -10px;
+    filter: drop-shadow(0 18px 26px rgba(15, 30, 46, 0.16));
+}
+
+[data-theme="dark"] .voucher-frame {
+    filter: drop-shadow(0 20px 32px rgba(0, 0, 0, 0.6));
+}
+
+.voucher-paper {
+    --tooth: 14px;
+    position: relative;
+    padding: 2.1rem 1.55rem calc(1.75rem + var(--tooth) / 2);
+    background-color: var(--voucher-paper);
+    color: var(--voucher-ink);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    line-height: 1.65;
+    -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--tooth) 100%;
+    mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--tooth) 100%;
+    animation: voucher-print 1.35s cubic-bezier(0.32, 0.08, 0.24, 1) 0.25s both;
+    transform-origin: top center;
+}
+
+@keyframes voucher-print {
+    from {
+        transform: translateY(-96%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+.voucher-head {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 0.12rem;
+    color: var(--voucher-muted);
+}
+
+.voucher-brand {
+    font-family: var(--font-sans);
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--voucher-ink);
+    margin-bottom: 0.25rem;
+}
+
+.voucher-meta,
+.voucher-table,
+.voucher-summary {
+    margin-top: 1.05rem;
+    padding-top: 1.05rem;
+    border-top: 1.5px dashed var(--voucher-rule);
+}
+
+.voucher-meta div,
+.voucher-summary div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+}
+
+.voucher-meta dt,
+.voucher-summary dt {
+    color: var(--voucher-muted);
+}
+
+.voucher-meta dd,
+.voucher-summary dd {
+    font-weight: 600;
+}
+
+.voucher-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.voucher-table th {
+    font-weight: 600;
+    text-align: left;
+    padding-bottom: 0.4rem;
+    color: var(--voucher-muted);
+}
+
+.voucher-table th:last-child,
+.voucher-table td:last-child {
+    text-align: right;
+}
+
+.voucher-table td {
+    padding: 0.2rem 0;
+    vertical-align: top;
+}
+
+.voucher-summary-emphasis {
+    font-family: var(--font-sans);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--voucher-ink);
+}
+
+.voucher-foot {
+    display: grid;
+    justify-items: center;
+    gap: 0.65rem;
+    margin-top: 1.25rem;
+    color: var(--voucher-muted);
+}
+
+.voucher-stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.2rem 0.7rem;
+    border: 1.5px solid #0d7a6f;
+    border-radius: 6px;
+    color: #0d7a6f;
+    font-weight: 600;
+    font-size: 0.72rem;
+}
+
+.voucher-barcode {
+    width: 100%;
+    height: 40px;
+    background: repeating-linear-gradient(
+        90deg,
+        var(--voucher-ink) 0 2px, transparent 2px 4px,
+        var(--voucher-ink) 4px 5px, transparent 5px 8px,
+        var(--voucher-ink) 8px 11px, transparent 11px 12px,
+        var(--voucher-ink) 12px 13px, transparent 13px 16px,
+        var(--voucher-ink) 16px 17px, transparent 17px 19px
+    );
+}
+
+/* Vista alterna: respuesta JSON API */
+.voucher-api {
+    border-radius: var(--radius-lg);
+    background-color: var(--code-bg);
+    color: var(--code-ink);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    font-family: var(--font-mono);
+}
+
+.voucher-api-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1.1rem;
+    background-color: var(--code-header);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.76rem;
+}
+
+.voucher-endpoint {
+    color: var(--code-ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.voucher-http {
+    flex: none;
+    padding: 0.14rem 0.55rem;
+    border-radius: 6px;
+    background-color: rgba(63, 209, 154, 0.16);
+    color: #5ee6b5;
+    font-weight: 600;
+}
+
+.voucher-code {
+    padding: 1.15rem 1.25rem;
+    font-size: 0.75rem;
+    line-height: 1.65;
+    overflow-x: auto;
+    white-space: pre;
+}
+
+.json-key { color: var(--code-key); }
+.json-str { color: var(--code-string); }
+.json-num { color: var(--code-number); }
+.json-bool { color: var(--code-bool); }
+.json-punct { color: var(--code-punct); }
+
+.voucher-panel[hidden] {
+    display: none;
+}
+
+@media (max-width: 960px) {
+    .voucher-stage {
+        justify-self: start;
+    }
+}
+
+@media (max-width: 480px) {
+    .voucher-stage {
+        justify-self: center;
+    }
+}

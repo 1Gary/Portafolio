@@ -7,52 +7,53 @@
     <title>garym.dev | Gary Martínez, desarrollador backend</title>
     <meta name="description"
         content="Portafolio de Gary Martínez Noriega, desarrollador backend en Lima, Perú. Sistemas web, facturación electrónica y APIs con PHP, Laravel y Python.">
-    <meta name="theme-color" content="#EEF0F4">
-    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#F4F6F9">
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Martian+Mono:wght@400;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css"
         integrity="sha512-1sCRPdkRXhBV2PBLUdRb4tMg1w2YPf37qatUFeS7zlBy7jJI8Lf4VHwWfZZfpXtYSLy85pkm9GaYVYMfw5BC1A=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="estilo.css">
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="src/css/main.css">
 
     <script>
-        // Aplica el tema guardado antes de pintar para evitar parpadeo
         (function () {
-            var t = localStorage.getItem('tema');
-            if (t) document.documentElement.setAttribute('data-theme', t);
+            var saved = localStorage.getItem('garym-theme') || localStorage.getItem('tema');
+            if (saved === 'dark' || saved === 'light') {
+                document.documentElement.setAttribute('data-theme', saved);
+            }
         })();
     </script>
 </head>
 
 <body>
-    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-    <header class="header" id="header">
-        <div class="header-inner">
-            <a href="#inicio" class="marca" aria-label="garym.dev, ir al inicio">
-                <span class="marca-sello" aria-hidden="true">g</span>
-                <span class="marca-texto">garym<span>.dev</span></span>
+    <header class="site-header" id="siteHeader">
+        <div class="container header-inner">
+            <a href="#inicio" class="brand" aria-label="garym.dev, ir al inicio">
+                <span class="brand-mark" aria-hidden="true">g</span>
+                <span class="brand-name">garym<span>.dev</span></span>
             </a>
 
-            <nav class="nav" id="nav" aria-label="Principal">
+            <nav class="site-nav" id="siteNav" aria-label="Principal">
                 <a href="#proyectos">Proyectos</a>
                 <a href="#trayectoria">Experiencia</a>
-                <a href="#skills">Habilidades</a>
+                <a href="#habilidades">Habilidades</a>
                 <a href="#sobremi">Sobre mí</a>
                 <a href="#contacto" class="nav-cta">Contacto</a>
             </nav>
 
-            <div class="header-acciones">
-                <button class="icon-btn" id="btnTema" type="button" aria-label="Cambiar tema claro u oscuro">
+            <div class="header-actions">
+                <button class="icon-btn" id="btnTheme" type="button" aria-label="Cambiar a tema oscuro">
                     <i class="fa-solid fa-moon" aria-hidden="true"></i>
                 </button>
-                <button class="icon-btn menu-btn" id="btnMenu" type="button" aria-label="Abrir menú"
-                    aria-expanded="false" aria-controls="nav">
+                <button class="icon-btn menu-toggle" id="btnMenu" type="button" aria-label="Abrir menú"
+                    aria-expanded="false" aria-controls="siteNav">
                     <i class="fa-solid fa-bars" aria-hidden="true"></i>
                 </button>
             </div>
@@ -60,529 +61,318 @@
     </header>
 
     <main id="contenido">
-
         <!-- INICIO -->
         <section id="inicio" class="hero">
-            <div class="contenedor hero-grid">
-                <div class="hero-texto">
-                    <p class="estado"><span class="estado-punto" aria-hidden="true"></span>Disponible para proyectos
-                        freelance</p>
-                    <h1>Sistemas web y APIs para negocios que facturan todos los días.</h1>
-                    <p class="hero-lead">Soy Gary Martínez, desarrollador backend en Lima. Trabajo con PHP, Laravel y
-                        Python, sobre todo en facturación electrónica y gestión interna: desde la base de datos hasta la
-                        pantalla que usa el cliente.</p>
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <p class="availability-pill">
+                        <span class="availability-dot" aria-hidden="true"></span>
+                        Disponible para proyectos freelance y equipo
+                    </p>
+                    <h1>Backend confiable para negocios que facturan todos los días.</h1>
+                    <p class="hero-lead">
+                        Soy Gary Martínez, desarrollador backend en Lima. Construyo sistemas web, facturación
+                        electrónica y APIs con PHP, Laravel y Python: desde el modelo de datos hasta la interfaz que
+                        opera el equipo.
+                    </p>
 
-                    <div class="hero-cta">
-                        <a href="#proyectos" class="btn btn-primario">Ver proyectos</a>
-                        <a href="cv/cv_gary_martinez.pdf" download="cv_gary_martinez" class="btn btn-secundario">
-                            <i class="fa-solid fa-download" aria-hidden="true"></i> Descargar CV
+                    <div class="hero-actions">
+                        <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
+                        <a href="assets/docs/cv-gary-martinez.pdf" download="CV-Gary-Martinez.pdf"
+                            class="btn btn-secondary">
+                            <i class="fa-solid fa-download" aria-hidden="true"></i>
+                            Descargar CV
                         </a>
                     </div>
 
-                    <ul class="hero-perfiles" aria-label="Perfiles">
-                        <li><a href="https://github.com/1Gary" target="_blank" rel="noopener"><i
-                                    class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a></li>
-                        <li><a href="https://www.linkedin.com/in/gary-martinez-noriega" target="_blank"
-                                rel="noopener"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+                    <ul class="hero-links" aria-label="Perfiles profesionales">
+                        <li>
+                            <a href="https://github.com/1Gary" target="_blank" rel="noopener">
+                                <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.linkedin.com/in/gary-martinez-noriega" target="_blank" rel="noopener">
+                                <i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn
+                            </a>
                         </li>
                     </ul>
                 </div>
 
-                <!-- Comprobante: resumen del perfil con forma de ticket impreso -->
-                <div class="impresora">
-                    <div class="ranura" aria-hidden="true"></div>
-                    <div class="recibo-marco">
-                        <article class="recibo" aria-label="Resumen del perfil">
-                            <header class="recibo-cabeza">
-                                <strong class="recibo-marca">garym.dev</strong>
-                                <span>Gary Martínez Noriega</span>
-                                <span>Chorrillos, Lima, Perú</span>
-                            </header>
+                <!-- Pieza central: Comprobante Electrónico / Respuesta JSON -->
+                <div class="voucher-stage">
+                    <div class="voucher-switcher" role="tablist" aria-label="Formato de vista del perfil">
+                        <button type="button" class="voucher-tab is-active" role="tab" aria-selected="true"
+                            aria-controls="panelComprobante" data-voucher-view="comprobante">
+                            Comprobante
+                        </button>
+                        <button type="button" class="voucher-tab" role="tab" aria-selected="false"
+                            aria-controls="panelApi" data-voucher-view="api">
+                            JSON API
+                        </button>
+                    </div>
 
-                            <dl class="recibo-meta">
-                                <div>
-                                    <dt>Comprobante</dt>
-                                    <dd>N.º 0001</dd>
-                                </div>
-                                <div>
-                                    <dt>Emitido</dt>
-                                    <dd id="reciboFecha">—</dd>
-                                </div>
-                            </dl>
+                    <div id="panelComprobante" class="voucher-panel" role="tabpanel" data-voucher-panel="comprobante">
+                        <div class="printer">
+                            <div class="printer-slot" aria-hidden="true"></div>
+                            <div class="voucher-frame">
+                                <article class="voucher-paper" aria-label="Resumen de perfil en formato comprobante">
+                                    <header class="voucher-head">
+                                        <strong class="voucher-brand">garym.dev</strong>
+                                        <span>Gary Martínez Noriega</span>
+                                        <span>Chorrillos, Lima, Perú</span>
+                                    </header>
 
-                            <table class="recibo-items">
-                                <caption class="oculto">Servicios y tecnologías</caption>
-                                <thead>
-                                    <tr>
-                                        <th scope="col">Servicio</th>
-                                        <th scope="col">Stack</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td>Facturación electrónica</td>
-                                        <td>Laravel</td>
-                                    </tr>
-                                    <tr>
-                                        <td>APIs REST</td>
-                                        <td>PHP</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Gestión interna</td>
-                                        <td>PHP, JS</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Tiendas y pedidos</td>
-                                        <td>Django</td>
-                                    </tr>
-                                </tbody>
-                            </table>
+                                    <dl class="voucher-meta">
+                                        <div>
+                                            <dt>Serie</dt>
+                                            <dd>F001-00001</dd>
+                                        </div>
+                                        <div>
+                                            <dt>Emitido</dt>
+                                            <dd id="voucherDate">—</dd>
+                                        </div>
+                                    </dl>
 
-                            <dl class="recibo-total">
-                                <div>
-                                    <dt>Programando desde</dt>
-                                    <dd>2020</dd>
-                                </div>
-                                <div>
-                                    <dt>Ahora en</dt>
-                                    <dd>Invoice Fácil</dd>
-                                </div>
-                            </dl>
+                                    <table class="voucher-table">
+                                        <caption class="sr-only">Servicios y tecnologías principales</caption>
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">Servicio</th>
+                                                <th scope="col">Stack</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="voucherServices"></tbody>
+                                    </table>
 
-                            <footer class="recibo-pie">
-                                <span class="codigo-barras" aria-hidden="true"></span>
-                                <span>Gracias por su visita</span>
-                            </footer>
-                        </article>
+                                    <dl class="voucher-summary">
+                                        <div>
+                                            <dt>Programando desde</dt>
+                                            <dd class="voucher-summary-emphasis">2020</dd>
+                                        </div>
+                                        <div>
+                                            <dt>Ahora en</dt>
+                                            <dd>Invoice Fácil</dd>
+                                        </div>
+                                    </dl>
+
+                                    <footer class="voucher-foot">
+                                        <span class="voucher-stamp">
+                                            <i class="fa-solid fa-check" aria-hidden="true"></i>
+                                            Comprobante vigente
+                                        </span>
+                                        <span class="voucher-barcode" aria-hidden="true"></span>
+                                    </footer>
+                                </article>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="panelApi" class="voucher-panel" role="tabpanel" data-voucher-panel="api" hidden>
+                        <div class="voucher-api" aria-label="Resumen de perfil en formato JSON">
+                            <div class="voucher-api-bar">
+                                <span class="voucher-endpoint" id="voucherEndpoint">GET /api/v1/developer/gary</span>
+                                <span class="voucher-http">200 OK</span>
+                            </div>
+                            <pre class="voucher-code"><code id="voucherJson"></code></pre>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- PROYECTOS -->
-        <section id="proyectos" class="seccion">
-            <div class="contenedor bloque">
-                <div class="bloque-cabeza">
+        <section id="proyectos" class="section">
+            <div class="container section-grid">
+                <header class="section-header">
                     <h2>Proyectos</h2>
-                    <p>Sistemas hechos en el trabajo, en prácticas y por cuenta propia. Abre cualquiera para ver la demo
-                        en video o la captura.</p>
-                </div>
+                    <p>Sistemas desarrollados en producción, prácticas y proyectos propios. Selecciona cualquiera para
+                        abrir la captura o el video de demostración.</p>
+                </header>
 
-                <div class="bloque-cuerpo">
-                    <div class="filtros" role="group" aria-label="Filtrar proyectos por tecnología">
-                        <button type="button" class="filtro activo" data-filtro="todos" aria-pressed="true">Todos</button>
-                        <button type="button" class="filtro" data-filtro="php" aria-pressed="false">PHP</button>
-                        <button type="button" class="filtro" data-filtro="laravel" aria-pressed="false">Laravel</button>
-                        <button type="button" class="filtro" data-filtro="python" aria-pressed="false">Python</button>
-                        <button type="button" class="filtro" data-filtro="react" aria-pressed="false">React</button>
-                        <button type="button" class="filtro" data-filtro="api" aria-pressed="false">APIs</button>
-                    </div>
-
-                    <div class="galeria" id="galeria">
-                        <article class="proyecto destacado" data-cat="laravel">
-                            <button type="button" class="proyecto-btn" data-modal="imagen"
-                                data-titulo="Sistema para restaurante con facturación electrónica"
-                                data-src="project/pos.png">
-                                <span class="proyecto-img">
-                                    <img src="project/Restau.png" alt="" loading="lazy">
-                                    <span class="medio"><i class="fa-regular fa-image" aria-hidden="true"></i>
-                                        Captura</span>
-                                </span>
-                                <span class="proyecto-info">
-                                    <span class="proyecto-titulo">Sistema para restaurante con facturación
-                                        electrónica</span>
-                                    <span class="proyecto-desc">Punto de venta para restaurantes con emisión de
-                                        comprobantes electrónicos. Hecho en Invoice Fácil.</span>
-                                    <span class="tags"><span>Laravel</span><span>JavaScript</span></span>
-                                </span>
-                            </button>
-                        </article>
-
-                        <article class="proyecto" data-cat="php">
-                            <button type="button" class="proyecto-btn" data-modal="video"
-                                data-titulo="Sistema de gestión de beneficiarios" data-src="812nKNw79eg">
-                                <span class="proyecto-img">
-                                    <img src="project/project3.PNG" alt="" loading="lazy">
-                                    <span class="medio"><i class="fa-solid fa-play" aria-hidden="true"></i> Video</span>
-                                </span>
-                                <span class="proyecto-info">
-                                    <span class="proyecto-titulo">Gestión de beneficiarios</span>
-                                    <span class="tags"><span>PHP</span><span>AJAX</span><span>Bootstrap</span></span>
-                                </span>
-                            </button>
-                        </article>
-
-                        <article class="proyecto" data-cat="php">
-                            <button type="button" class="proyecto-btn" data-modal="video"
-                                data-titulo="Sistema de control de mejora ISO 27001" data-src="v8sXXwWZuSs">
-                                <span class="proyecto-img">
-                                    <img src="project/project1.PNG" alt="" loading="lazy">
-                                    <span class="medio"><i class="fa-solid fa-play" aria-hidden="true"></i> Video</span>
-                                </span>
-                                <span class="proyecto-info">
-                                    <span class="proyecto-titulo">Control de mejora ISO 27001</span>
-                                    <span class="tags"><span>PHP</span><span>JavaScript</span><span>Bootstrap</span></span>
-                                </span>
-                            </button>
-                        </article>
-
-                        <article class="proyecto" data-cat="php">
-                            <button type="button" class="proyecto-btn" data-modal="video"
-                                data-titulo="Sistema de gestión de becas (BECANNATS)" data-src="m1yHIxcm4Ms">
-                                <span class="proyecto-img">
-                                    <img src="project/project2.PNG" alt="" loading="lazy">
-                                    <span class="medio"><i class="fa-solid fa-play" aria-hidden="true"></i> Video</span>
-                                </span>
-                                <span class="proyecto-info">
-                                    <span class="proyecto-titulo">Gestión de becas BECANNATS</span>
-                                    <span class="tags"><span>PHP</span><span>JavaScript</span><span>Bootstrap</span></span>
-                                </span>
-                            </button>
-                        </article>
-
-                        <article class="proyecto" data-cat="python">
-                            <button type="button" class="proyecto-btn" data-modal="video"
-                                data-titulo="Sistema de pedidos (tienda virtual)" data-src="67h3RCf-adg">
-                                <span class="proyecto-img">
-                                    <img src="project/project4.PNG" alt="" loading="lazy">
-                                    <span class="medio"><i class="fa-solid fa-play" aria-hidden="true"></i> Video</span>
-                                </span>
-                                <span class="proyecto-info">
-                                    <span class="proyecto-titulo">Tienda virtual con pedidos</span>
-                                    <span class="tags"><span>Python</span><span>Django</span><span>Bootstrap</span></span>
-                                </span>
-                            </button>
-                        </article>
-
-                        <article class="proyecto" data-cat="php api">
-                            <button type="button" class="proyecto-btn" data-modal="video"
-                                data-titulo="API REST en PHP 7" data-src="Wt04C0gm_HU">
-                                <span class="proyecto-img">
-                                    <img src="project/project5.PNG" alt="" loading="lazy">
-                                    <span class="medio"><i class="fa-solid fa-play" aria-hidden="true"></i> Video</span>
-                                </span>
-                                <span class="proyecto-info">
-                                    <span class="proyecto-titulo">API REST en PHP 7</span>
-                                    <span class="tags"><span>PHP</span><span>API</span></span>
-                                </span>
-                            </button>
-                        </article>
-
-                        <article class="proyecto" data-cat="laravel api">
-                            <button type="button" class="proyecto-btn" data-modal="video"
-                                data-titulo="API REST en Laravel 10" data-src="XTMJyjaOJCg">
-                                <span class="proyecto-img">
-                                    <img src="project/project6.PNG" alt="" loading="lazy">
-                                    <span class="medio"><i class="fa-solid fa-play" aria-hidden="true"></i> Video</span>
-                                </span>
-                                <span class="proyecto-info">
-                                    <span class="proyecto-titulo">API REST en Laravel 10</span>
-                                    <span class="tags"><span>Laravel</span><span>API</span></span>
-                                </span>
-                            </button>
-                        </article>
-
-                        <article class="proyecto" data-cat="react api">
-                            <button type="button" class="proyecto-btn" data-modal="video"
-                                data-titulo="Cliente React para la API en PHP 7" data-src="80iu7fkbWFE">
-                                <span class="proyecto-img">
-                                    <img src="project/project7.PNG" alt="" loading="lazy">
-                                    <span class="medio"><i class="fa-solid fa-play" aria-hidden="true"></i> Video</span>
-                                </span>
-                                <span class="proyecto-info">
-                                    <span class="proyecto-titulo">Cliente React para la API en PHP</span>
-                                    <span class="tags"><span>React</span><span>API</span></span>
-                                </span>
-                            </button>
-                        </article>
-                    </div>
-                    <p class="galeria-vacia" id="galeriaVacia" hidden>No hay proyectos con esa tecnología todavía.
-                        Prueba con otro filtro.</p>
+                <div class="section-body">
+                    <div class="filter-bar" id="projectFilters" role="group"
+                        aria-label="Filtrar proyectos por tecnología"></div>
+                    <div class="projects-grid" id="projectsGrid"></div>
+                    <p class="projects-empty" id="projectsEmpty" hidden>
+                        No hay proyectos publicados con esa tecnología todavía. Prueba con otro filtro.
+                    </p>
                 </div>
             </div>
         </section>
 
-        <!-- TRAYECTORIA -->
-        <section id="trayectoria" class="seccion">
-            <div class="contenedor bloque">
-                <div class="bloque-cabeza">
+        <!-- EXPERIENCIA -->
+        <section id="trayectoria" class="section">
+            <div class="container section-grid">
+                <header class="section-header">
                     <h2>Experiencia</h2>
-                    <p>Dónde he trabajado y estudiado, de lo más reciente a lo más antiguo.</p>
-                </div>
+                    <p>Recorrido laboral y formación académica, ordenado de lo más reciente a lo anterior.</p>
+                </header>
 
-                <div class="bloque-cuerpo">
-                    <ol class="linea-tiempo">
-                        <li class="hito hito-actual">
-                            <span class="hito-fecha">Ene. 2022 – actualidad</span>
-                            <div class="hito-cuerpo">
-                                <h3>Desarrollador web <span class="insignia">Actual</span></h3>
-                                <span class="hito-lugar">Invoice Fácil</span>
-                                <p>Desarrollo de sistemas de facturación electrónica.</p>
-                                <button class="link-btn" type="button" data-modal="texto"
-                                    data-titulo="Constancia de Invoice Fácil"
-                                    data-texto="La constancia está en trámite. Estará disponible aquí cuando la empresa la emita.">
-                                    Ver constancia
-                                </button>
-                            </div>
-                        </li>
-                        <li class="hito">
-                            <span class="hito-fecha">Abr. 2022 – jul. 2022</span>
-                            <div class="hito-cuerpo">
-                                <h3>Practicante de sistemas</h3>
-                                <span class="hito-lugar">INFANT</span>
-                                <p>Desarrollo web.</p>
-                                <button class="link-btn" type="button" data-modal="pdf"
-                                    data-titulo="Constancia de prácticas, INFANT 2022" data-src="img/PracticasI.pdf">
-                                    Ver constancia
-                                </button>
-                            </div>
-                        </li>
-                        <li class="hito">
-                            <span class="hito-fecha">Sept. 2020 – dic. 2020</span>
-                            <div class="hito-cuerpo">
-                                <h3>Practicante de sistemas</h3>
-                                <span class="hito-lugar">INFANT</span>
-                                <p>Desarrollo web.</p>
-                                <button class="link-btn" type="button" data-modal="pdf"
-                                    data-titulo="Constancia de prácticas, INFANT 2020" data-src="img/Practicas2.pdf">
-                                    Ver constancia
-                                </button>
-                            </div>
-                        </li>
-                    </ol>
-
-                    <h3 class="subtitulo">Educación y reconocimientos</h3>
-                    <ol class="linea-tiempo">
-                        <li class="hito">
-                            <span class="hito-fecha">2018 – 2022</span>
-                            <div class="hito-cuerpo">
-                                <h3>Ingeniería de Sistemas</h3>
-                                <span class="hito-lugar">Universidad Autónoma del Perú</span>
-                                <p>Bachiller. Aquí empecé a desarrollar para la web.</p>
-                            </div>
-                        </li>
-                        <li class="hito">
-                            <span class="hito-fecha">2022</span>
-                            <div class="hito-cuerpo">
-                                <h3>Segundo puesto de la carrera, ciclo X</h3>
-                                <span class="hito-lugar">Universidad Autónoma del Perú</span>
-                                <button class="link-btn" type="button" data-modal="imagen"
-                                    data-titulo="Diploma de segundo puesto, ciclo X" data-src="img/D2-gary.jpg">
-                                    Ver diploma
-                                </button>
-                            </div>
-                        </li>
-                        <li class="hito">
-                            <span class="hito-fecha">2021</span>
-                            <div class="hito-cuerpo">
-                                <h3>Segundo puesto de la carrera, ciclo VII</h3>
-                                <span class="hito-lugar">Universidad Autónoma del Perú</span>
-                                <button class="link-btn" type="button" data-modal="imagen"
-                                    data-titulo="Diploma de segundo puesto, ciclo VII" data-src="img/D-Gary.jpg">
-                                    Ver diploma
-                                </button>
-                            </div>
-                        </li>
-                    </ol>
+                <div class="section-body">
+                    <ol class="timeline" id="workTimeline"></ol>
+                    <h3 class="timeline-subheading">Educación y reconocimientos</h3>
+                    <ol class="timeline" id="educationTimeline"></ol>
                 </div>
             </div>
         </section>
 
         <!-- HABILIDADES -->
-        <section id="skills" class="seccion">
-            <div class="contenedor bloque">
-                <div class="bloque-cabeza">
+        <section id="habilidades" class="section">
+            <div class="container section-grid">
+                <header class="section-header">
                     <h2>Habilidades</h2>
-                    <p>Las herramientas que uso a diario y cómo trabajo con otras personas.</p>
-                </div>
+                    <p>Tecnologías con las que trabajo a diario y principios con los que colaboro en equipo.</p>
+                </header>
 
-                <div class="bloque-cuerpo skills-grid">
-                    <div class="skill-grupo skill-principal">
-                        <h3>Backend</h3>
-                        <ul class="chips">
-                            <li>PHP</li>
-                            <li>Laravel</li>
-                            <li>Python</li>
-                            <li>Django</li>
-                            <li>APIs REST</li>
-                        </ul>
-                    </div>
-                    <div class="skill-grupo">
-                        <h3>Frontend</h3>
-                        <ul class="chips">
-                            <li>JavaScript</li>
-                            <li>React</li>
-                            <li>HTML y CSS</li>
-                            <li>Bootstrap</li>
-                        </ul>
-                    </div>
-                    <div class="skill-grupo">
-                        <h3>En equipo</h3>
-                        <ul class="chips chips-suaves">
-                            <li>Comunicación clara</li>
-                            <li>Trabajo en equipo</li>
-                            <li>Empatía</li>
-                            <li>Dedicación</li>
-                            <li>Responsabilidad</li>
-                        </ul>
-                    </div>
+                <div class="section-body">
+                    <div class="skills-grid" id="skillsGrid"></div>
                 </div>
             </div>
         </section>
 
         <!-- SOBRE MÍ -->
-        <section id="sobremi" class="seccion">
-            <div class="contenedor bloque">
-                <div class="bloque-cabeza">
+        <section id="sobremi" class="section">
+            <div class="container section-grid">
+                <header class="section-header">
                     <h2>Sobre mí</h2>
-                </div>
+                </header>
 
-                <div class="bloque-cuerpo sobremi-grid">
-                    <div class="sobremi-texto">
-                        <p class="lead">Nací en Masisea, Ucayali, y hoy vivo en Lima. Empecé Ingeniería de Sistemas con
-                            17 años y desde entonces el desarrollo web es lo que más disfruto.</p>
-                        <p>Me gusta entender el problema antes de escribir código y trabajo bien en equipo. Busco sumarme
-                            a una empresa donde pueda seguir creciendo y aportar desde el primer día.</p>
-                        <p>Fuera del código: videojuegos, música, viajar y hacer deporte.</p>
-                    </div>
-
-                    <dl class="datos">
-                        <div>
-                            <dt>Situación</dt>
-                            <dd>Freelance, disponible</dd>
-                        </div>
-                        <div>
-                            <dt>Nacionalidad</dt>
-                            <dd>Peruana</dd>
-                        </div>
-                        <div>
-                            <dt>Nacimiento</dt>
-                            <dd>22 de abril de 2001</dd>
-                        </div>
-                        <div>
-                            <dt>Ubicación</dt>
-                            <dd>Chorrillos, Lima</dd>
-                        </div>
-                    </dl>
+                <div class="section-body about-grid">
+                    <div class="about-copy" id="aboutCopy"></div>
+                    <dl class="facts-card" id="aboutFacts"></dl>
                 </div>
             </div>
         </section>
 
         <!-- CONTACTO -->
-        <section id="contacto" class="seccion seccion-contacto">
-            <div class="contenedor contacto-panel">
-                <div class="contacto-intro">
+        <section id="contacto" class="section section-plain">
+            <div class="container contact-panel">
+                <div class="contact-intro">
                     <h2>¿Tienes un proyecto o una vacante?</h2>
-                    <p>Escríbeme por el medio que prefieras. Te respondo lo antes posible.</p>
+                    <p>Escríbeme por el canal que te resulte más cómodo. Respondo lo antes posible.</p>
 
-                    <ul class="canales">
+                    <ul class="contact-channels">
                         <li>
-                            <span class="canal-icono" aria-hidden="true"><i class="fa-regular fa-envelope"></i></span>
-                            <span class="canal-cuerpo">
-                                <span class="canal-nombre">Email</span>
-                                <button class="copiar" type="button" data-copiar="gmartinezn@autonoma.edu.pe">
+                            <span class="channel-icon" aria-hidden="true">
+                                <i class="fa-regular fa-envelope"></i>
+                            </span>
+                            <span class="channel-body">
+                                <span class="channel-label">Email</span>
+                                <button class="copy-btn" type="button" data-copy="gmartinezn@autonoma.edu.pe">
                                     gmartinezn@autonoma.edu.pe
-                                    <span class="copiar-hint">Copiar</span>
+                                    <span class="copy-hint">Copiar</span>
                                 </button>
                             </span>
                         </li>
                         <li>
-                            <span class="canal-icono" aria-hidden="true"><i class="fa-brands fa-whatsapp"></i></span>
-                            <span class="canal-cuerpo">
-                                <span class="canal-nombre">WhatsApp</span>
+                            <span class="channel-icon" aria-hidden="true">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </span>
+                            <span class="channel-body">
+                                <span class="channel-label">WhatsApp</span>
                                 <a href="https://wa.me/51933489341?text=Hola%20Gary%2C%20vi%20tu%20portafolio"
                                     target="_blank" rel="noopener">+51 954 183 966</a>
                             </span>
                         </li>
                         <li>
-                            <span class="canal-icono" aria-hidden="true"><i class="fa-brands fa-linkedin-in"></i></span>
-                            <span class="canal-cuerpo">
-                                <span class="canal-nombre">LinkedIn</span>
+                            <span class="channel-icon" aria-hidden="true">
+                                <i class="fa-brands fa-linkedin-in"></i>
+                            </span>
+                            <span class="channel-body">
+                                <span class="channel-label">LinkedIn</span>
                                 <a href="https://www.linkedin.com/in/gary-martinez-noriega" target="_blank"
                                     rel="noopener">gary-martinez-noriega</a>
                             </span>
                         </li>
                         <li>
-                            <span class="canal-icono" aria-hidden="true"><i class="fa-brands fa-github"></i></span>
-                            <span class="canal-cuerpo">
-                                <span class="canal-nombre">GitHub</span>
+                            <span class="channel-icon" aria-hidden="true">
+                                <i class="fa-brands fa-github"></i>
+                            </span>
+                            <span class="channel-body">
+                                <span class="channel-label">GitHub</span>
                                 <a href="https://github.com/1Gary" target="_blank" rel="noopener">1Gary</a>
                             </span>
                         </li>
                     </ul>
                 </div>
 
-                <form id="formContacto" class="formulario" novalidate>
-                    <div class="campo-fila">
-                        <div class="campo">
+                <form id="contactForm" class="contact-form" novalidate>
+                    <div class="field-row">
+                        <div class="field">
                             <label for="nombre">Nombre</label>
                             <input type="text" id="nombre" name="nombre" autocomplete="name" required>
-                            <small class="error" aria-live="polite"></small>
+                            <small class="field-error" aria-live="polite"></small>
                         </div>
-                        <div class="campo">
+                        <div class="field">
                             <label for="celular">Celular</label>
                             <input type="tel" id="celular" name="Celular" autocomplete="tel" inputmode="numeric"
                                 required>
-                            <small class="error" aria-live="polite"></small>
+                            <small class="field-error" aria-live="polite"></small>
                         </div>
                     </div>
-                    <div class="campo">
+
+                    <div class="field">
                         <label for="email">Email</label>
                         <input type="email" id="email" name="email" autocomplete="email" required>
-                        <small class="error" aria-live="polite"></small>
+                        <small class="field-error" aria-live="polite"></small>
                     </div>
-                    <div class="campo">
+
+                    <div class="field">
                         <label for="mensaje">Mensaje</label>
                         <textarea id="mensaje" name="Mensaje" rows="5" maxlength="1000" required
                             placeholder="Cuéntame qué necesitas y para cuándo."></textarea>
-                        <div class="campo-pie">
-                            <small class="error" aria-live="polite"></small>
-                            <small class="contador" id="contador">0 / 1000</small>
+                        <div class="field-footer">
+                            <small class="field-error" aria-live="polite"></small>
+                            <small class="char-counter" id="charCounter">0 / 1000</small>
                         </div>
                     </div>
+
                     <input type="hidden" name="_subject" value="Nuevo mensaje desde garym.dev">
                     <input type="hidden" name="_captcha" value="false">
-                    <input type="text" name="_honey" class="oculto" tabindex="-1" autocomplete="off">
+                    <input type="text" name="_honey" class="sr-only" tabindex="-1" autocomplete="off">
 
-                    <button type="submit" class="btn btn-primario" id="btnEnviar">
-                        <span class="btn-texto">Enviar mensaje</span>
+                    <button type="submit" class="btn btn-primary" id="btnSubmit">
+                        <span class="btn-label">Enviar mensaje</span>
                     </button>
                 </form>
             </div>
         </section>
     </main>
 
-    <footer class="footer">
-        <div class="contenedor footer-inner">
-            <p><strong>garym.dev</strong> © <span id="anio"></span> Gary Martínez Noriega</p>
-            <ul class="footer-redes" aria-label="Redes sociales">
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p><strong>garym.dev</strong> © <span id="footerYear"></span> Gary Martínez Noriega</p>
+            <ul class="footer-socials" aria-label="Redes sociales">
                 <li><a href="https://github.com/1Gary" target="_blank" rel="noopener">GitHub</a></li>
                 <li><a href="https://www.linkedin.com/in/gary-martinez-noriega" target="_blank"
                         rel="noopener">LinkedIn</a></li>
-                <li><a href="https://www.instagram.com/garym.dev/" target="_blank" rel="noopener">Instagram</a>
-                </li>
+                <li><a href="https://www.instagram.com/garym.dev/" target="_blank" rel="noopener">Instagram</a></li>
                 <li><a href="https://www.facebook.com/profile.php?id=100009455734940" target="_blank"
                         rel="noopener">Facebook</a></li>
             </ul>
         </div>
     </footer>
 
-    <a class="whatsapp" href="https://wa.me/51933489341?text=Hola%20Gary%2C%20vi%20tu%20portafolio" target="_blank"
-        rel="noopener" aria-label="Escribir por WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+    <a class="whatsapp-fab" href="https://wa.me/51933489341?text=Hola%20Gary%2C%20vi%20tu%20portafolio" target="_blank"
+        rel="noopener" aria-label="Escribir por WhatsApp">
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+    </a>
 
-    <!-- Modal único para videos, imágenes y documentos -->
-    <dialog class="modal" id="modal" aria-labelledby="modalTitulo">
-        <div class="modal-cabecera">
-            <h3 id="modalTitulo"></h3>
-            <button class="icon-btn" type="button" id="modalCerrar" aria-label="Cerrar"><i
-                    class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    <!-- Modal único para videos, capturas, PDFs y constancias -->
+    <dialog class="modal" id="mediaModal" aria-labelledby="modalTitle">
+        <div class="modal-header">
+            <h3 id="modalTitle"></h3>
+            <button class="icon-btn" type="button" id="modalClose" aria-label="Cerrar">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
         </div>
-        <div class="modal-cuerpo" id="modalCuerpo"></div>
+        <div class="modal-body" id="modalBody"></div>
     </dialog>
 
-    <div class="toasts" id="toasts" aria-live="polite"></div>
+    <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 
-    <script src="script.js"></script>
+    <script type="module" src="src/js/main.js"></script>
 </body>
 
 </html>

@@ -1,0 +1,214 @@
+/* ==========================================================================
+   Sección Contacto: panel principal + canales directos + formulario
+   ========================================================================== */
+
+.contact-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    padding: clamp(1.75rem, 5vw, 3.5rem);
+    border-radius: 26px;
+    background-color: var(--ink-primary);
+    color: var(--bg-canvas);
+}
+
+[data-theme="dark"] .contact-panel {
+    background-color: var(--bg-surface);
+    color: var(--ink-primary);
+    border: 1px solid var(--border-line);
+}
+
+.contact-intro h2 {
+    font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+    letter-spacing: -0.035em;
+    line-height: 1.06;
+    max-width: 14ch;
+}
+
+.contact-intro > p {
+    margin-top: 1rem;
+    opacity: 0.78;
+    max-width: 38ch;
+}
+
+.contact-channels {
+    display: grid;
+    gap: 0.85rem;
+    margin-top: 2.25rem;
+}
+
+.contact-channels li {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.channel-icon {
+    flex: none;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background-color: color-mix(in srgb, currentColor 11%, transparent);
+    font-size: 1.05rem;
+}
+
+.channel-body {
+    display: grid;
+    min-width: 0;
+}
+
+.channel-label {
+    font-size: 0.82rem;
+    opacity: 0.68;
+}
+
+.contact-channels a,
+.copy-btn {
+    font-weight: 600;
+    text-decoration: none;
+    word-break: break-word;
+    text-align: left;
+}
+
+.contact-channels a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.copy-btn {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.55rem;
+}
+
+.copy-hint {
+    padding: 0.05rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    background-color: color-mix(in srgb, currentColor 15%, transparent);
+    transition: background-color var(--ease), color var(--ease);
+}
+
+.copy-btn:hover .copy-hint {
+    background-color: var(--accent);
+    color: var(--accent-ink);
+}
+
+/* Formulario */
+.contact-form {
+    display: grid;
+    gap: 0.4rem;
+    padding: clamp(1.3rem, 3vw, 2rem);
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-surface);
+    color: var(--ink-primary);
+}
+
+[data-theme="dark"] .contact-form {
+    background-color: var(--bg-canvas);
+}
+
+.field-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.field {
+    display: grid;
+    gap: 0.35rem;
+}
+
+.field label {
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+
+.field input,
+.field textarea {
+    width: 100%;
+    color: var(--ink-primary);
+    background-color: var(--bg-canvas);
+    border: 1.5px solid transparent;
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 0.9rem;
+    transition: border-color var(--ease), background-color var(--ease), box-shadow var(--ease);
+}
+
+[data-theme="dark"] .field input,
+[data-theme="dark"] .field textarea {
+    background-color: var(--bg-surface);
+}
+
+.field textarea {
+    resize: vertical;
+    min-height: 132px;
+}
+
+.field textarea::placeholder {
+    color: var(--ink-muted);
+    opacity: 0.8;
+}
+
+.field input:hover,
+.field textarea:hover {
+    border-color: var(--border-line);
+}
+
+.field input:focus,
+.field textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    background-color: var(--bg-surface);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.field.is-invalid input,
+.field.is-invalid textarea {
+    border-color: var(--status-danger);
+}
+
+.field-error {
+    min-height: 1.3em;
+    font-size: 0.84rem;
+    color: var(--status-danger);
+}
+
+.field-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.char-counter {
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.contact-form .btn {
+    justify-self: start;
+    margin-top: 0.5rem;
+}
+
+.contact-form .btn[disabled] {
+    opacity: 0.72;
+    cursor: progress;
+}
+
+@media (max-width: 960px) {
+    .contact-panel {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.5rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .field-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

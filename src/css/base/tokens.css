@@ -1,0 +1,90 @@
+/* ==========================================================================
+   Design Tokens — Paleta, Tipografía, Escala y Temas
+   Dirección visual: papelería fiscal de precisión + ingeniería backend
+   ========================================================================== */
+
+:root {
+    /* Paleta clara (por defecto) */
+    --bg-canvas: #f4f6f9;
+    --bg-surface: #ffffff;
+    --bg-subtle: #e9eff5;
+    --ink-primary: #0f1e2e;
+    --ink-muted: #4b5e73;
+    --border-line: #d4dfe9;
+    --border-strong: #b6c6d6;
+
+    /* Acento único de marca: verde verdigris de sello fiscal */
+    --accent: #0d7a6f;
+    --accent-hover: #095e55;
+    --accent-soft: #e0f3f0;
+    --accent-ink: #ffffff;
+
+    /* Semánticos */
+    --status-ok: #138a5e;
+    --status-danger: #c4372d;
+
+    /* Documento / comprobante del hero */
+    --voucher-paper: #ffffff;
+    --voucher-ink: #132334;
+    --voucher-muted: #56697c;
+    --voucher-rule: #c5d1dd;
+    --voucher-slot: #0f1e2e;
+
+    /* Panel de respuesta JSON */
+    --code-bg: #0f1e2e;
+    --code-header: #162a3f;
+    --code-ink: #e5eef7;
+    --code-key: #7bd8ce;
+    --code-string: #ffd18c;
+    --code-number: #9cc4ff;
+    --code-bool: #8ee6a8;
+    --code-punct: #7f97b0;
+
+    /* Sombras medidas */
+    --shadow-sm: 0 1px 2px rgba(15, 30, 46, 0.05), 0 6px 18px -10px rgba(15, 30, 46, 0.14);
+    --shadow-md: 0 2px 6px rgba(15, 30, 46, 0.06), 0 18px 36px -18px rgba(15, 30, 46, 0.22);
+
+    /* Tipografía */
+    --font-sans: 'Schibsted Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', monospace;
+
+    /* Geometría y escala */
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 22px;
+    --radius-pill: 999px;
+
+    --container-max: 1180px;
+    --header-height: 70px;
+    --ease: 180ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+[data-theme="dark"] {
+    --bg-canvas: #0b141e;
+    --bg-surface: #11202f;
+    --bg-subtle: #182b3e;
+    --ink-primary: #edf3f8;
+    --ink-muted: #93a7bc;
+    --border-line: #21364c;
+    --border-strong: #324d69;
+
+    --accent: #34c6b6;
+    --accent-hover: #52d8c9;
+    --accent-soft: #133538;
+    --accent-ink: #07191a;
+
+    --status-ok: #3fd19a;
+    --status-danger: #ff8e85;
+
+    --voucher-paper: #f7f9fb;
+    --voucher-ink: #132334;
+    --voucher-muted: #56697c;
+    --voucher-rule: #c5d1dd;
+    --voucher-slot: #04090f;
+
+    --code-bg: #081019;
+    --code-header: #0e1b29;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 20px -12px rgba(0, 0, 0, 0.6);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4), 0 22px 44px -18px rgba(0, 0, 0, 0.75);
+}
